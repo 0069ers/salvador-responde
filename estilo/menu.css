@@ -1,0 +1,189 @@
+:root {
+  --cor-primaria: #06b6d4;
+  --cor-escura: #0f1724;
+  --fundo: #f9fafb;
+  --transicao: all 0.4s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--fundo);
+  color: var(--cor-escura);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== LINKS E DROPDOWN ===== */
+.nav-links a, .dropbtn {
+  text-decoration: none;
+  color: var(--cor-escura);
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transicao);
+}
+
+.nav-links a:hover, .dropbtn:hover {
+  color: var(--cor-primaria);
+}
+
+/* ===== SUBMENUS DESKTOP ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #fff;
+  min-width: 180px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  flex-direction: column;
+  overflow: hidden;
+  transition: var(--transicao);
+}
+
+.dropdown-content a {
+  padding: 10px 15px;
+  display: block;
+  text-decoration: none;
+  color: var(--cor-escura);
+}
+
+.dropdown-content a:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+/* ===== HAMBURGUER ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 100%;
+  background: var(--cor-escura);
+  border-radius: 2px;
+  transition: var(--transicao);
+}
+
+/* Girar e transformar em “X” */
+.hamburger.ativo {
+  transform: rotate(180deg);
+}
+
+.hamburger.ativo span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+  background: var(--cor-primaria);
+}
+
+.hamburger.ativo span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.ativo span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+  background: var(--cor-primaria);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100%;
+    background: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 25px;
+    gap: 15px;
+    transition: right 0.4s ease;
+    overflow-y: auto;
+  }
+
+  .nav-links.ativo {
+    right: 0;
+  }
+
+  .dropdown-content {
+    position: static;
+    display: none;
+    box-shadow: none;
+    width: 100%;
+  }
+
+  .dropdown.ativo .dropdown-content {
+    display: flex;
+  }
+
+  .dropbtn {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 900;
+}
+
+.overlay.ativo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== CONTEÚDO ===== */
+
+
+

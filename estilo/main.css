@@ -1,0 +1,277 @@
+/* ===== CONTEÚDO GERAL ===== */
+.conteudo {
+  padding: 60px 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.intro h1 {
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem);
+  color: var(--cor-escura);
+  margin-bottom: 8px;
+}
+
+.intro p {
+  color: #555;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+}
+
+/* ===== SEÇÃO DE NOTÍCIAS ===== */
+.noticias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 25px;
+}
+
+.noticia {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.noticia:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.noticia .imagem img {
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.noticia .texto {
+  padding: 15px;
+  flex: 1;
+}
+
+.noticia .titulo {
+  font-size: 1.1rem;
+  color: var(--cor-escura);
+  margin-bottom: 8px;
+}
+
+.noticia .resumo {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ===== EFEITO SANFONA ===== */
+.noticia .detalhes {
+  max-height: 0;
+  overflow: hidden;
+  background: #f7f9fa;
+  padding: 0 15px;
+  transition: max-height 0.6s ease, padding 0.4s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+.noticia.ativo .detalhes {
+  max-height: 300px;
+  padding: 15px;
+  opacity: 1;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 1024px) {
+  .conteudo {
+    padding: 50px 6vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .conteudo {
+    padding: 40px 5vw;
+  }
+
+  .noticia .imagem img {
+    max-height: 200px;
+  }
+
+  .noticia .titulo {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .conteudo {
+    padding: 30px 4vw;
+  }
+
+  .noticia {
+    border-radius: 10px;
+  }
+
+  .noticia .imagem img {
+    max-height: 180px;
+  }
+
+  .noticia .titulo {
+    font-size: 0.95rem;
+  }
+
+  .noticia .resumo {
+    font-size: 0.9rem;
+  }
+}
+
+/*======SESSAO PROPAGANDA ====*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f1f6f9;
+  color: #333;
+}
+
+/* Container do carrossel */
+.carrossel {
+  padding: 60px 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+/* Título com efeito de piscar */
+.titulo {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: #2e8b57;
+  font-weight: bold;
+  animation: piscar 2s infinite;
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Área do carrossel */
+.carrossel-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Slides */
+.slide {
+  display: none;
+  transition: opacity 0.7s ease;
+}
+
+.slide.ativo {
+  display: block;
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.slide p {
+  background-color: rgba(46, 139, 87, 0.85);
+  color: #fff;
+  padding: 10px;
+  border-radius: 0 0 20px 20px;
+  font-size: 1rem;
+}
+
+/* --- CONTROLES --- */
+.controles {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transform: translateY(-50%);
+  padding: 0 15px;
+  pointer-events: none; /* evita bloquear cliques na imagem */
+}
+
+.controles button {
+  pointer-events: all; /* permite clique apenas no botão */
+  background-color: rgba(46, 139, 87, 0.85);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.controles button:hover {
+  background-color: rgba(46, 139, 87, 1);
+  transform: scale(1.1);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 1024px) {
+  .carrossel {
+    padding: 50px 6vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .carrossel {
+    padding: 40px 5vw;
+  }
+
+  .titulo {
+    font-size: 1.5rem;
+  }
+
+  .controles button {
+    font-size: 1.6rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carrossel {
+    padding: 30px 4vw;
+  }
+
+  .titulo {
+    font-size: 1.2rem;
+  }
+
+  .slide p {
+    font-size: 0.9rem;
+  }
+
+  .controles button {
+    font-size: 1.4rem;
+    width: 35px;
+    height: 35px;
+  }
+}
+
